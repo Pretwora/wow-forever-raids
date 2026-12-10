@@ -79,7 +79,17 @@ async function load(){
  skeleton.replaceWith(main);
  main.querySelector('#print-guide')?.addEventListener('click',()=>window.print());
  const articles=[...body.querySelectorAll('article[id^="boss-"]')];
- if(articles.length){
+ if(current==='onyxia'&&articles.length===1){
+   const [boss]=articles;
+   body.querySelector(':scope > nav')?.remove();
+   main.classList.add('single-boss');
+   // Both legacy anchors still work, but the normal entry needs no selection.
+   function openOnyxiaAnchor(){
+    const hash=decodeHash();
+    if(hash===boss.id||hash==='all-bosses')positionTarget(boss);
+   }
+   window.addEventListener('hashchange',openOnyxiaAnchor);openOnyxiaAnchor();
+ } else if(articles.length){
    const menu=body.querySelector(':scope > nav');
    if(menu){const intro=text('p','Выбери босса, чтобы открыть его карточку.','muted');menu.before(intro);}
    const showAll=makeLink('Показать все тактики рейда',page(current,'all-bosses'),'ui-button secondary');
